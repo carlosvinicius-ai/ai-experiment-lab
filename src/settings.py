@@ -1,6 +1,7 @@
 """Configuracoes tipadas via variaveis de ambiente (.env) com Pydantic Settings."""
 
 from pathlib import Path
+
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 ROOT_DIR = Path(__file__).resolve().parent.parent

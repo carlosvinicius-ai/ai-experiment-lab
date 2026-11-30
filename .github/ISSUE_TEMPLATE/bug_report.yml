@@ -1,0 +1,36 @@
+name: Bug Report
+description: Reportar um erro em script, benchmark, notebook ou exportação do laboratório.
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: textarea
+    id: description
+    attributes:
+      label: Descrição do problema
+      description: O que aconteceu de forma inesperada?
+    validations:
+      required: true
+  - type: textarea
+    id: repro
+    attributes:
+      label: Passos para reproduzir
+      placeholder: |
+        1. Executei `python src/...`
+        2. Passei os argumentos `...`
+        3. Ocorreu o erro abaixo
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: Ambiente (SO, Python, Ollama)
+      placeholder: "Windows 11, Python 3.12, Ollama 0.x"
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: Traceback / Logs (sem dados sensíveis)
+      render: shell
+    validations:
+      required: false

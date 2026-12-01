@@ -147,9 +147,11 @@ def benchmark_model(model: str, num_ctx: int, num_predict: int) -> dict:
         ttfts.append(ttft_ms)
         tps_list.append(tps)
         latencies.append(total_ms)
-        print(f"  Prompt {idx:02d}/10 | TTFT: {ttft_ms:6.1f} ms | TPS: {tps:5.1f} tok/s | Total: {total_ms:7.1f} ms")
+        print(
+            f"  Prompt {idx:02d}/10 | TTFT: {ttft_ms:6.1f} ms | TPS: {tps:5.1f} tok/s | Total: {total_ms:7.1f} ms"
+        )
 
-    ram_free_mb = round(psutil.virtual_memory().available / (1024 ** 2), 1)
+    ram_free_mb = round(psutil.virtual_memory().available / (1024**2), 1)
     result = {
         "model_name": model,
         "num_ctx": num_ctx,
@@ -196,9 +198,15 @@ def save_benchmark(db_path: Path, row: dict) -> None:
 
 def main() -> None:
     parser = argparse.ArgumentParser(description="Benchmark Runner de SLMs locais no Ollama.")
-    parser.add_argument("--models", nargs="+", default=DEFAULT_MODELS, help="Lista de modelos para testar.")
-    parser.add_argument("--num-ctx", type=int, default=2048, help="Janela de contexto (padrao: 2048).")
-    parser.add_argument("--num-predict", type=int, default=128, help="Maximo de tokens gerados (padrao: 128).")
+    parser.add_argument(
+        "--models", nargs="+", default=DEFAULT_MODELS, help="Lista de modelos para testar."
+    )
+    parser.add_argument(
+        "--num-ctx", type=int, default=2048, help="Janela de contexto (padrao: 2048)."
+    )
+    parser.add_argument(
+        "--num-predict", type=int, default=128, help="Maximo de tokens gerados (padrao: 128)."
+    )
     args = parser.parse_args()
 
     ensure_benchmarks_table(DB_PATH)
@@ -219,7 +227,9 @@ def main() -> None:
         summary.append(res)
 
     print("\n=== Resumo Comparativo (Salvo no SQLite) ===")
-    print("| Modelo | Tamanho | Processador | TTFT Médio (ms) | TPS (tok/s) | p50 (ms) | p95 (ms) |")
+    print(
+        "| Modelo | Tamanho | Processador | TTFT Médio (ms) | TPS (tok/s) | p50 (ms) | p95 (ms) |"
+    )
     print("| :--- | :--- | :--- | :---: | :---: | :---: | :---: |")
     for r in summary:
         print(

@@ -1,0 +1,28 @@
+name: Nova Funcionalidade
+description: Sugerir melhoria de ferramenta, CLI, automação ou governança no laboratório.
+title: "[Feature]: "
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: Dor ou necessidade
+      description: Qual problema operacional esta melhoria resolve?
+    validations:
+      required: true
+  - type: textarea
+    id: solution
+    attributes:
+      label: Solução proposta
+    validations:
+      required: true
+  - type: textarea
+    id: acceptance
+    attributes:
+      label: Critérios de aceite
+      placeholder: |
+        - [ ] Funciona via CLI
+        - [ ] Possui testes unitários com pytest
+        - [ ] Documentado no README.md
+    validations:
+      required: true

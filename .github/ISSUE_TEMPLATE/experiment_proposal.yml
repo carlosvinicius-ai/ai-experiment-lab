@@ -1,0 +1,33 @@
+name: Proposta de Experimento
+description: Propor um novo experimento científico ou benchmark seguindo o princípio Problema Antes da Tecnologia.
+title: "[Experimento]: "
+labels: ["experiment"]
+body:
+  - type: input
+    id: problem_code
+    attributes:
+      label: Problema Relacionado (PROB-XX)
+      placeholder: "PROB-01 / PROB-02 / PROB-03"
+    validations:
+      required: true
+  - type: textarea
+    id: hypothesis
+    attributes:
+      label: Hipótese Falsificável
+      description: Qual hipótese queremos testar e o que a refutaria?
+    validations:
+      required: true
+  - type: input
+    id: baseline
+    attributes:
+      label: Baseline Sem IA
+      placeholder: "Ex.: Classificador por palavras-chave em Python (< 5 ms)"
+    validations:
+      required: true
+  - type: textarea
+    id: metrics
+    attributes:
+      label: Métricas e Critério de Interrupção
+      placeholder: "Métricas: Macro-F1, TTFT, TPS, p95. Interromper se latência > 15s/item."
+    validations:
+      required: true

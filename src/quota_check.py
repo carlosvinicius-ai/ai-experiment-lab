@@ -2,7 +2,6 @@
 
 from pathlib import Path
 
-
 QUOTAS_GB = {
     "data": 180.0,
     "models": 80.0,
@@ -17,7 +16,7 @@ def folder_size_gb(path: Path) -> float:
     if not path.exists():
         return 0.0
     total_bytes = sum(f.stat().st_size for f in path.rglob("*") if f.is_file())
-    return total_bytes / (1024 ** 3)
+    return total_bytes / (1024**3)
 
 
 def main() -> None:

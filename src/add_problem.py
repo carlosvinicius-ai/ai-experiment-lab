@@ -124,12 +124,14 @@ def add_to_catalog(
     for idx, (question, answer) in enumerate(canvas, start=1):
         lines.append(f"{idx}. **{question}** {answer}")
 
-    lines.extend([
-        "",
-        "### Matriz de Priorização (1 a 5)",
-        "| Critério | Nota (1–5) |",
-        "| :--- | :---: |",
-    ])
+    lines.extend(
+        [
+            "",
+            "### Matriz de Priorização (1 a 5)",
+            "| Critério | Nota (1–5) |",
+            "| :--- | :---: |",
+        ]
+    )
     for criterion, score in scores:
         lines.append(f"| {criterion} | {score} |")
     lines.append("")
@@ -148,7 +150,9 @@ def add_to_catalog(
 
 def main() -> None:
     if not DB_PATH.exists():
-        raise FileNotFoundError(f"Banco SQLite nao encontrado em {DB_PATH}. Rode src/db_init.py antes.")
+        raise FileNotFoundError(
+            f"Banco SQLite nao encontrado em {DB_PATH}. Rode src/db_init.py antes."
+        )
 
     code = generate_next_code(DB_PATH)
     print(f"=== Cadastro Automatico: {code} (Problema Antes da Tecnologia) ===")

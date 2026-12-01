@@ -5,7 +5,6 @@ import shutil
 import sqlite3
 import subprocess
 import time
-from pathlib import Path
 
 import httpx
 import psutil
@@ -24,11 +23,11 @@ def get_system_snapshot() -> dict:
         "cpu_cores_phys": psutil.cpu_count(logical=False),
         "cpu_cores_log": psutil.cpu_count(logical=True),
         "cpu_pct": psutil.cpu_percent(interval=0.5),
-        "ram_total_mb": round(mem.total / (1024 ** 2), 1),
-        "ram_used_mb": round(mem.used / (1024 ** 2), 1),
-        "ram_free_mb": round(mem.available / (1024 ** 2), 1),
-        "disk_total_gb": round(disk.total / (1024 ** 3), 1),
-        "disk_free_gb": round(disk.free / (1024 ** 3), 1),
+        "ram_total_mb": round(mem.total / (1024**2), 1),
+        "ram_used_mb": round(mem.used / (1024**2), 1),
+        "ram_free_mb": round(mem.available / (1024**2), 1),
+        "disk_total_gb": round(disk.total / (1024**3), 1),
+        "disk_free_gb": round(disk.free / (1024**3), 1),
     }
 
 
@@ -52,7 +51,14 @@ def list_first_ollama_model() -> str | None:
         return None
 
 
-def record_run(run_label: str, model_name: str | None, state: str, snap: dict, latency_ms: float, notes: str = "") -> None:
+def record_run(
+    run_label: str,
+    model_name: str | None,
+    state: str,
+    snap: dict,
+    latency_ms: float,
+    notes: str = "",
+) -> None:
     with sqlite3.connect(DB_PATH) as conn:
         conn.execute(
             """
@@ -102,7 +108,9 @@ def run_ollama_probe(model: str) -> None:
         snap = get_system_snapshot()
         ps_out = get_ollama_ps()
         record_run(f"diag_run_{idx}", model, state, snap, elapsed_ms, ps_out)
-        print(f"Run {idx} ({state}) | Latencia: {elapsed_ms:.1f} ms | RAM livre: {snap['ram_free_mb']} MB")
+        print(
+            f"Run {idx} ({state}) | Latencia: {elapsed_ms:.1f} ms | RAM livre: {snap['ram_free_mb']} MB"
+        )
 
 
 def main() -> None:

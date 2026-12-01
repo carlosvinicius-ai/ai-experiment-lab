@@ -5,7 +5,7 @@ pydantic>=2.6.0
 pydantic-settings>=2.2.0
 
 # Analise de Dados e Visualizacao (Notebooks)
-pandas>=2.2.0
+pandas>=3.1.1
 matplotlib>=3.8.0
 seaborn>=0.13.0
 ipykernel>=6.29.0

@@ -25,6 +25,9 @@
 - **SQLite**:
   - ✅ **Bom**: usar queries parametrizadas (`VALUES (?, ?)`), `with sqlite3.connect(...) as conn:` e `CREATE TABLE IF NOT EXISTS`.
   - ❌ **Ruim**: interpolar strings SQL com f-strings ou esquecer `conn.commit()`.
+- **Observabilidade e Logs**:
+  - ✅ **Bom**: usar sempre `logger = get_logger(__name__)` de `src/lab_logging.py` (`logger.info`, `logger.warning`, `logger.error`) para ter timestamps, níveis e saída em tempo real sem buffering.
+  - ❌ **Ruim**: usar `print()` solto em scripts de execução, benchmarks ou pipelines (exceto prompts interativos de `input()`).
 - **Testes**:
   - ✅ **Bom**: seguir o padrão **AAA (Arrange, Act, Assert)**, usar `tmp_path` do `pytest` para SQLite temporário e mockar chamadas HTTP ao Ollama (`monkeypatch`) para rodar no GitHub Actions sem GPU.
   - ❌ **Ruim**: depender de `D:\` ou de um servidor Ollama ativo para testes unitários no CI.
@@ -33,6 +36,7 @@
 - **Always**:
   - Trabalhar em uma branch dedicada (`feat/...`, `fix/...`, `exp/...`, `docs/...`, `chore/...`) e integrar na `main` exclusivamente via **Pull Request**.
   - Rodar `ruff check src tests`, `ruff format --check src tests` e `pytest -q` antes de concluir qualquer alteração de código.
+  - Usar `logging` (`get_logger(__name__)` de `src/lab_logging.py`) em vez de `print()` nos scripts do laboratório.
   - Atualizar `requirements.txt` e `.env.example` sempre que adicionar novas bibliotecas ou variáveis de ambiente.
 - **Ask First**:
   - Antes de alterar schemas existentes do banco SQLite (`src/db_init.py`), adicionar dependências pesadas ou modificar workflows de CI.

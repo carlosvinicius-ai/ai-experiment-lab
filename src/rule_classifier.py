@@ -8,9 +8,11 @@ import time
 import unicodedata
 from pathlib import Path
 
+from lab_logging import get_logger
 from settings import ROOT_DIR, settings
 from triage_metrics import CATEGORIES, URGENCIES, TriageResult, compute_classification_metrics
 
+logger = get_logger(__name__)
 DEFAULT_GOLDEN_PATH = ROOT_DIR / "data" / "golden" / "golden_triage_30.json"
 
 CATEGORY_KEYWORDS: dict[str, tuple[str, ...]] = {
@@ -267,20 +269,22 @@ def main() -> None:
     cat = report["category_metrics"]
     urg = report["urgency_metrics"]
 
-    print("=== Baseline Sem IA (rule_classifier.py) — 30 Itens ===")
-    print(f"Tempo total:          {report['elapsed_ms']:.3f} ms")
-    print(f"JSON Valido:          {report['valid_json_pct']:.1f}%")
-    print(f"Categoria Macro-F1:   {cat['macro_f1']:.4f} (Acuracia: {cat['accuracy']:.4f})")
-    print(f"Urgencia Macro-F1:    {urg['macro_f1']:.4f} (Acuracia: {urg['accuracy']:.4f})")
-    print(f"Acuracia Ambiguos(8): {report['ambiguous_cat_accuracy']:.4f}")
-    print(f"\nErros encontrados ({len(report['errors'])}):")
+    logger.info("=== Baseline Sem IA (rule_classifier.py) — 30 Itens ===")
+    logger.info("Tempo total:          %.3f ms", report["elapsed_ms"])
+    logger.info("JSON Valido:          %.1f%%", report["valid_json_pct"])
+    logger.info("Categoria Macro-F1:   %.4f (Acuracia: %.4f)", cat["macro_f1"], cat["accuracy"])
+    logger.info("Urgencia Macro-F1:    %.4f (Acuracia: %.4f)", urg["macro_f1"], urg["accuracy"])
+    logger.info("Acuracia Ambiguos(8): %.4f", report["ambiguous_cat_accuracy"])
+    logger.info("Erros encontrados (%d):", len(report["errors"]))
     for err in report["errors"]:
         tag = "[AMBIGUO]" if err["ambiguo"] else "[DIRETO] "
-        print(f"  #{err['id']:02d} {tag} Real: {err['real']} | Previsto: {err['previsto']}")
+        logger.info(
+            "  #%02d %s Real: %s | Previsto: %s", err["id"], tag, err["real"], err["previsto"]
+        )
 
     if args.save_db:
         save_experiment_to_db(settings.lab_db_path, report)
-        print(f"\n[OK] Baseline registrado em {settings.lab_db_path}")
+        logger.info("Baseline registrado em %s", settings.lab_db_path)
 
 
 if __name__ == "__main__":

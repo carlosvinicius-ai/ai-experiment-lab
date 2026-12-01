@@ -2,6 +2,10 @@
 
 from pathlib import Path
 
+from lab_logging import get_logger
+
+logger = get_logger(__name__)
+
 QUOTAS_GB = {
     "data": 180.0,
     "models": 80.0,
@@ -21,11 +25,11 @@ def folder_size_gb(path: Path) -> float:
 
 def main() -> None:
     root = Path(__file__).resolve().parent.parent
-    print(f"=== Uso de Armazenamento em {root} ===")
+    logger.info("=== Uso de Armazenamento em %s ===", root)
     for folder, limit_gb in QUOTAS_GB.items():
         used = folder_size_gb(root / folder)
         pct = (used / limit_gb) * 100.0 if limit_gb > 0 else 0.0
-        print(f"  {folder:<12} | Usado: {used:6.3f} GB / {limit_gb:5.1f} GB ({pct:5.2f}%)")
+        logger.info("  %-12s | Usado: %6.3f GB / %5.1f GB (%5.2f%%)", folder, used, limit_gb, pct)
 
 
 if __name__ == "__main__":

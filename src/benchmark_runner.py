@@ -9,8 +9,10 @@ from pathlib import Path
 import httpx
 import psutil
 
+from lab_logging import get_logger
 from settings import settings
 
+logger = get_logger(__name__)
 DB_PATH = settings.lab_db_path
 OLLAMA_URL = settings.ollama_url
 
@@ -121,13 +123,13 @@ def call_ollama(model: str, prompt: str, num_ctx: int, num_predict: int) -> dict
 
 def benchmark_model(model: str, num_ctx: int, num_predict: int) -> dict:
     """Roda 1 warmup descartado + 10 prompts medidos e retorna as metricas consolidadas."""
-    print(f"\n>>> Benchmarking: {model} (num_ctx={num_ctx}, num_predict={num_predict})")
+    logger.info("Benchmarking: %s (num_ctx=%d, num_predict=%d)", model, num_ctx, num_predict)
 
     # 1. Warmup obrigatorio (descartado da media para isolar Cold Start)
-    print("  [warmup] Carregando modelo na memoria...")
+    logger.info("  [warmup] Carregando modelo na memoria...")
     call_ollama(model, "Responda apenas: pronto.", num_ctx, 8)
     size_str, proc_str = parse_ollama_ps(model)
-    print(f"  [ollama ps] Tamanho: {size_str} | Processador: {proc_str}")
+    logger.info("  [ollama ps] Tamanho: %s | Processador: %s", size_str, proc_str)
 
     ttfts: list[float] = []
     tps_list: list[float] = []
@@ -147,8 +149,12 @@ def benchmark_model(model: str, num_ctx: int, num_predict: int) -> dict:
         ttfts.append(ttft_ms)
         tps_list.append(tps)
         latencies.append(total_ms)
-        print(
-            f"  Prompt {idx:02d}/10 | TTFT: {ttft_ms:6.1f} ms | TPS: {tps:5.1f} tok/s | Total: {total_ms:7.1f} ms"
+        logger.info(
+            "  Prompt %02d/10 | TTFT: %6.1f ms | TPS: %5.1f tok/s | Total: %7.1f ms",
+            idx,
+            ttft_ms,
+            tps,
+            total_ms,
         )
 
     ram_free_mb = round(psutil.virtual_memory().available / (1024**2), 1)
@@ -215,9 +221,9 @@ def main() -> None:
     missing = [m for m in args.models if m not in installed]
 
     if missing:
-        print(f"[AVISO] Modelos nao encontrados localmente (pulados): {', '.join(missing)}")
+        logger.warning("Modelos nao encontrados localmente (pulados): %s", ", ".join(missing))
     if not targets:
-        print("[ERRO] Nenhum dos modelos alvo esta instalado. Baixe com `ollama pull <modelo>`.")
+        logger.error("Nenhum dos modelos alvo esta instalado. Baixe com `ollama pull <modelo>`.")
         return
 
     summary: list[dict] = []
@@ -226,15 +232,17 @@ def main() -> None:
         save_benchmark(DB_PATH, res)
         summary.append(res)
 
-    print("\n=== Resumo Comparativo (Salvo no SQLite) ===")
-    print(
-        "| Modelo | Tamanho | Processador | TTFT Médio (ms) | TPS (tok/s) | p50 (ms) | p95 (ms) |"
-    )
-    print("| :--- | :--- | :--- | :---: | :---: | :---: | :---: |")
+    logger.info("=== Resumo Comparativo (Salvo no SQLite) ===")
     for r in summary:
-        print(
-            f"| {r['model_name']} | {r['ollama_size']} | {r['ollama_processor']} | "
-            f"{r['ttft_ms_avg']} | {r['tps_avg']} | {r['latency_p50_ms']} | {r['latency_p95_ms']} |"
+        logger.info(
+            "  %s | %s | %s | TTFT=%.2f ms | TPS=%.2f tok/s | p50=%.2f ms | p95=%.2f ms",
+            r["model_name"],
+            r["ollama_size"],
+            r["ollama_processor"],
+            r["ttft_ms_avg"],
+            r["tps_avg"],
+            r["latency_p50_ms"],
+            r["latency_p95_ms"],
         )
 
 

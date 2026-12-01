@@ -6,8 +6,10 @@ import sqlite3
 from datetime import datetime
 from pathlib import Path
 
+from lab_logging import get_logger
 from settings import settings
 
+logger = get_logger(__name__)
 DB_PATH = settings.lab_db_path
 DEFAULT_REPORT_PATH = settings.default_report_path
 OBSIDIAN_PANEL_PATH = settings.obsidian_panel_path
@@ -221,14 +223,12 @@ def main() -> None:
     markdown = fetch_markdown_report(DB_PATH)
     args.out.parent.mkdir(parents=True, exist_ok=True)
     args.out.write_text(markdown, encoding="utf-8")
-    print(f"[OK] Relatorio Markdown salvo em: {args.out}")
+    logger.info("Relatorio Markdown salvo em: %s", args.out)
 
     if args.obsidian:
         OBSIDIAN_PANEL_PATH.parent.mkdir(parents=True, exist_ok=True)
         OBSIDIAN_PANEL_PATH.write_text(markdown, encoding="utf-8")
-        print(f"[OK] Painel atualizado no Obsidian em: {OBSIDIAN_PANEL_PATH}")
-
-    print("\n" + markdown)
+        logger.info("Painel atualizado no Obsidian em: %s", OBSIDIAN_PANEL_PATH)
 
 
 if __name__ == "__main__":

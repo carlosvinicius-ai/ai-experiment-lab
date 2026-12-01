@@ -9,8 +9,10 @@ import time
 import httpx
 import psutil
 
+from lab_logging import get_logger
 from settings import ROOT_DIR, settings
 
+logger = get_logger(__name__)
 DB_PATH = settings.lab_db_path
 OLLAMA_URL = settings.ollama_url
 
@@ -108,30 +110,35 @@ def run_ollama_probe(model: str) -> None:
         snap = get_system_snapshot()
         ps_out = get_ollama_ps()
         record_run(f"diag_run_{idx}", model, state, snap, elapsed_ms, ps_out)
-        print(
-            f"Run {idx} ({state}) | Latencia: {elapsed_ms:.1f} ms | RAM livre: {snap['ram_free_mb']} MB"
+        logger.info(
+            "Run %d (%s) | Latencia: %.1f ms | RAM livre: %s MB",
+            idx,
+            state,
+            elapsed_ms,
+            snap["ram_free_mb"],
         )
 
 
 def main() -> None:
     snap = get_system_snapshot()
-    print("=== Diagnostico Basal do Sistema ===")
+    logger.info("=== Diagnostico Basal do Sistema ===")
     for k, v in snap.items():
-        print(f"  {k}: {v}")
+        logger.info("  %s: %s", k, v)
 
     if DB_PATH.exists():
         record_run("basal_idle", None, "idle", snap, 0.0, "Sistema ocioso antes da chamada Ollama")
 
     model = list_first_ollama_model()
     if not model:
-        print("\n[AVISO] Nenhum modelo encontrado ou servidor Ollama offline.")
-        print("Baixe um modelo leve para testar (ex: ollama pull qwen2.5:3b) e rode novamente.")
+        logger.warning("Nenhum modelo encontrado ou servidor Ollama offline.")
+        logger.info(
+            "Baixe um modelo leve para testar (ex: ollama pull qwen2.5:3b) e rode novamente."
+        )
         return
 
-    print(f"\n=== Testando Cold Start vs Warm Start com modelo: {model} ===")
+    logger.info("=== Testando Cold Start vs Warm Start com modelo: %s ===", model)
     run_ollama_probe(model)
-    print("\n=== Saida atual de `ollama ps` ===")
-    print(get_ollama_ps())
+    logger.info("=== Saida atual de `ollama ps` ===\n%s", get_ollama_ps())
 
 
 if __name__ == "__main__":

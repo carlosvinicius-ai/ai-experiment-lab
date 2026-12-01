@@ -1,0 +1,272 @@
+[
+  {
+    "id": 1,
+    "origem": "PROB-01",
+    "ambiguo": false,
+    "texto": "Estudar como a temperatura altera o softmax dos logits e testar top_p no Ollama com o modelo qwen2.5:3b.",
+    "categoria": "estudo_ia",
+    "urgencia": "baixa",
+    "requer_acao_humana": false
+  },
+  {
+    "id": 2,
+    "origem": "PROB-01",
+    "ambiguo": false,
+    "texto": "Anotar no Obsidian a diferenca entre quantizacao Q4_K_M e Q8_0 usando os resultados de benchmark TTFT e TPS.",
+    "categoria": "estudo_ia",
+    "urgencia": "baixa",
+    "requer_acao_humana": false
+  },
+  {
+    "id": 3,
+    "origem": "PROB-01",
+    "ambiguo": false,
+    "texto": "Revisar o paper de Attention Is All You Need e resumir o mecanismo de self-attention do Transformer para a revisao semanal.",
+    "categoria": "estudo_ia",
+    "urgencia": "baixa",
+    "requer_acao_humana": false
+  },
+  {
+    "id": 4,
+    "origem": "PROB-01",
+    "ambiguo": false,
+    "texto": "Preparar experimento de few-shot prompting com JSON Schema e medir Macro-F1 contra baseline de regras.",
+    "categoria": "estudo_ia",
+    "urgencia": "media",
+    "requer_acao_humana": true
+  },
+  {
+    "id": 5,
+    "origem": "PROB-01",
+    "ambiguo": false,
+    "texto": "Ler documentacao sobre alucinacoes em LLMs e constrained decoding na OpenAI, Claude e Ollama.",
+    "categoria": "estudo_ia",
+    "urgencia": "baixa",
+    "requer_acao_humana": false
+  },
+  {
+    "id": 6,
+    "origem": "PROB-01",
+    "ambiguo": false,
+    "texto": "Estudar entropia da informacao e ganho de informacao em arvores de decisao antes de comecar o Ciclo 03 de Machine Learning.",
+    "categoria": "estudo_ia",
+    "urgencia": "baixa",
+    "requer_acao_humana": false
+  },
+  {
+    "id": 7,
+    "origem": "PROB-01",
+    "ambiguo": true,
+    "texto": "Preciso entender hoje por que o servidor local caiu quando subi o contexto para 16384 no teste do meu notebook de aprendizado.",
+    "categoria": "estudo_ia",
+    "urgencia": "media",
+    "requer_acao_humana": true
+  },
+  {
+    "id": 8,
+    "origem": "PROB-01",
+    "ambiguo": true,
+    "texto": "O banco SQLite do meu experimento de faculdade nao salvou o p95 porque esqueci o commit; preciso revisar a teoria de transacoes ACID.",
+    "categoria": "estudo_ia",
+    "urgencia": "baixa",
+    "requer_acao_humana": false
+  },
+  {
+    "id": 9,
+    "origem": "PROB-02",
+    "ambiguo": false,
+    "texto": "Pipeline ETL diario de faturamento em Parquet falhou no passo de ingestao no DuckDB; tabela de vendas esta desatualizada para a diretoria.",
+    "categoria": "infra_dados",
+    "urgencia": "alta",
+    "requer_acao_humana": true
+  },
+  {
+    "id": 10,
+    "origem": "PROB-02",
+    "ambiguo": false,
+    "texto": "Criar indice na tabela SQL de pedidos no banco PostgreSQL para reduzir o tempo de consulta do dashboard de 40s para menos de 3s.",
+    "categoria": "infra_dados",
+    "urgencia": "media",
+    "requer_acao_humana": true
+  },
+  {
+    "id": 11,
+    "origem": "PROB-02",
+    "ambiguo": false,
+    "texto": "Configurar backup automatico diario do banco de dados de producao e validar integridade com hash SHA-256.",
+    "categoria": "infra_dados",
+    "urgencia": "media",
+    "requer_acao_humana": true
+  },
+  {
+    "id": 12,
+    "origem": "PROB-02",
+    "ambiguo": false,
+    "texto": "Auditar schema do Data Warehouse para eliminar registros duplicados e valores nulos na coluna de cliente antes do fechamento mensal.",
+    "categoria": "infra_dados",
+    "urgencia": "media",
+    "requer_acao_humana": true
+  },
+  {
+    "id": 13,
+    "origem": "PROB-02",
+    "ambiguo": false,
+    "texto": "Disco do servidor de banco de dados atingiu 98% de ocupacao e o job de carga noturna parou com erro de espaco insuficiente.",
+    "categoria": "infra_dados",
+    "urgencia": "alta",
+    "requer_acao_humana": true
+  },
+  {
+    "id": 14,
+    "origem": "PROB-02",
+    "ambiguo": false,
+    "texto": "Documentar o contrato de dados da camada bronze para prata no catalogo corporativo do Data Lake.",
+    "categoria": "infra_dados",
+    "urgencia": "baixa",
+    "requer_acao_humana": true
+  },
+  {
+    "id": 15,
+    "origem": "PROB-02",
+    "ambiguo": true,
+    "texto": "O financeiro reclamou que o relatorio do Power BI abriu vazio hoje cedo porque a carga automatica da base travou na madrugada.",
+    "categoria": "infra_dados",
+    "urgencia": "alta",
+    "requer_acao_humana": true
+  },
+  {
+    "id": 16,
+    "origem": "PROB-02",
+    "ambiguo": true,
+    "texto": "Precisamos planejar na proxima sprint a migracao dos arquivos CSV espalhados no SharePoint para uma base analitica estruturada.",
+    "categoria": "infra_dados",
+    "urgencia": "baixa",
+    "requer_acao_humana": true
+  },
+  {
+    "id": 17,
+    "origem": "PROB-02",
+    "ambiguo": false,
+    "texto": "Usuario do comercial bloqueou a senha do Microsoft 365 e precisa de reset de acesso urgente para entrar na reuniao com cliente.",
+    "categoria": "suporte_corp",
+    "urgencia": "alta",
+    "requer_acao_humana": true
+  },
+  {
+    "id": 18,
+    "origem": "PROB-02",
+    "ambiguo": false,
+    "texto": "Abrir chamado para liberar licenca do Microsoft Planner e Teams para dois novos analistas que entram na segunda-feira.",
+    "categoria": "suporte_corp",
+    "urgencia": "media",
+    "requer_acao_humana": true
+  },
+  {
+    "id": 19,
+    "origem": "PROB-02",
+    "ambiguo": false,
+    "texto": "Impressora do terceiro andar esta travando papel e exibindo erro de toner; equipe administrativa precisa imprimir contratos hoje.",
+    "categoria": "suporte_corp",
+    "urgencia": "media",
+    "requer_acao_humana": true
+  },
+  {
+    "id": 20,
+    "origem": "PROB-02",
+    "ambiguo": false,
+    "texto": "Sistema ERP corporativo fora do ar para toda a filial desde as 9h; nenhum pedido consegue ser faturado.",
+    "categoria": "suporte_corp",
+    "urgencia": "alta",
+    "requer_acao_humana": true
+  },
+  {
+    "id": 21,
+    "origem": "PROB-02",
+    "ambiguo": false,
+    "texto": "Atualizar o quadro Scrum da sprint no Planner movendo os cards concluidos e quebrando a demanda de onboarding em subtarefas.",
+    "categoria": "suporte_corp",
+    "urgencia": "baixa",
+    "requer_acao_humana": true
+  },
+  {
+    "id": 22,
+    "origem": "PROB-02",
+    "ambiguo": true,
+    "texto": "O estagiario tentou rodar Python no notebook da empresa para testar um grafico mas o firewall bloqueou o pip install e ele pediu liberacao.",
+    "categoria": "suporte_corp",
+    "urgencia": "media",
+    "requer_acao_humana": true
+  },
+  {
+    "id": 23,
+    "origem": "PROB-02",
+    "ambiguo": true,
+    "texto": "Colaborador pediu acesso de leitura a pasta do projeto de IA no OneDrive corporativo porque o link expirou antes da apresentacao.",
+    "categoria": "suporte_corp",
+    "urgencia": "media",
+    "requer_acao_humana": true
+  },
+  {
+    "id": 24,
+    "origem": "PROB-01",
+    "ambiguo": false,
+    "texto": "Comprar cafe, ovos e aveia no mercado no caminho de volta para manter o cafe da manha proteico da semana.",
+    "categoria": "pessoal_rotina",
+    "urgencia": "baixa",
+    "requer_acao_humana": true
+  },
+  {
+    "id": 25,
+    "origem": "PROB-01",
+    "ambiguo": false,
+    "texto": "Confirmar horario da consulta no dentista amanha as 14h e separar os exames antigos.",
+    "categoria": "pessoal_rotina",
+    "urgencia": "media",
+    "requer_acao_humana": true
+  },
+  {
+    "id": 26,
+    "origem": "PROB-01",
+    "ambiguo": false,
+    "texto": "Pagar a fatura de energia eletrica que vence hoje as 23h59 para evitar multa e juros.",
+    "categoria": "pessoal_rotina",
+    "urgencia": "alta",
+    "requer_acao_humana": true
+  },
+  {
+    "id": 27,
+    "origem": "PROB-01",
+    "ambiguo": false,
+    "texto": "Anotar avaliacao da hamburgueria nova que visitamos no sabado na pasta de restaurantes do Obsidian.",
+    "categoria": "pessoal_rotina",
+    "urgencia": "baixa",
+    "requer_acao_humana": false
+  },
+  {
+    "id": 28,
+    "origem": "PROB-01",
+    "ambiguo": false,
+    "texto": "Organizar a lista de convidados e conferir o orcamento do bufê do casamento no fim de semana.",
+    "categoria": "pessoal_rotina",
+    "urgencia": "media",
+    "requer_acao_humana": true
+  },
+  {
+    "id": 29,
+    "origem": "PROB-01",
+    "ambiguo": true,
+    "texto": "Lembrar de levar o notebook pessoal na assistencia porque a bateria estufou e nao posso perder os arquivos de casa.",
+    "categoria": "pessoal_rotina",
+    "urgencia": "alta",
+    "requer_acao_humana": true
+  },
+  {
+    "id": 30,
+    "origem": "PROB-01",
+    "ambiguo": true,
+    "texto": "Reservar 2 horas no sabado de manha na minha agenda pessoal para descansar, treinar e desligar das telas sem culpa.",
+    "categoria": "pessoal_rotina",
+    "urgencia": "baixa",
+    "requer_acao_humana": false
+  }
+]

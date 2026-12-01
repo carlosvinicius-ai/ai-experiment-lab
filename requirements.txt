@@ -1,13 +1,14 @@
 # Infraestrutura, Telemetria e API
 psutil>=5.9.0
 httpx>=0.27.0
-pydantic>=2.14.4
+pydantic>=2.6.0
 pydantic-settings>=2.2.0
 
-# Analise de Dados e Visualizacao (Notebooks)
-pandas>=3.1.1
+# Analise de Dados, ML Classico e Visualizacao
+pandas>=2.2.0
+scikit-learn>=1.5.0
 matplotlib>=3.8.0
-seaborn>=0.13.2
+seaborn>=0.13.0
 ipykernel>=6.29.0
 
 # Qualidade, Lint e Testes (CI/CD)

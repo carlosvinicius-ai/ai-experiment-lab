@@ -3,8 +3,10 @@
 import sqlite3
 from pathlib import Path
 
+from lab_logging import get_logger
 from settings import ROOT_DIR, settings
 
+logger = get_logger(__name__)
 DB_PATH = settings.lab_db_path
 
 
@@ -129,7 +131,7 @@ def init_db() -> None:
             INITIAL_PROBLEMS,
         )
         conn.commit()
-    print(f"[OK] Banco SQLite inicializado em: {DB_PATH}")
+    logger.info("Banco SQLite inicializado em: %s", DB_PATH)
 
 
 if __name__ == "__main__":

@@ -23,8 +23,8 @@
   - ✅ **Bom**: importar `settings` de `src/settings.py` (carregado via `.env` com `pydantic-settings`).
   - ❌ **Ruim**: hardcodear caminhos locais (`D:\...`, `G:\...`, `C:\Users\...`) em código, testes, relatórios ou notebooks.
 - **SQLite**:
-  - ✅ **Bom**: usar queries parametrizadas (`VALUES (?, ?)`), `with sqlite3.connect(...) as conn:` e `CREATE TABLE IF NOT EXISTS`.
-  - ❌ **Ruim**: interpolar strings SQL com f-strings ou esquecer `conn.commit()`.
+  - ✅ **Bom**: usar as funções centralizadas de `src/db_repo.py` (`save_experiment`, `save_benchmark`, `save_hardware_run`) com queries parametrizadas (`VALUES (?, ?)`), `with sqlite3.connect(...) as conn:` e `CREATE TABLE IF NOT EXISTS`.
+  - ❌ **Ruim**: duplicar blocos `INSERT INTO experiments` nos scripts, colocar SQL dentro de `src/settings.py` ou interpolar f-strings em SQL.
 - **Observabilidade e Logs**:
   - ✅ **Bom**: usar sempre `logger = get_logger(__name__)` de `src/lab_logging.py` (`logger.info`, `logger.warning`, `logger.error`) para ter timestamps, níveis e saída em tempo real sem buffering.
   - ❌ **Ruim**: usar `print()` solto em scripts de execução, benchmarks ou pipelines (exceto prompts interativos de `input()`).

@@ -3,11 +3,11 @@
 import argparse
 import json
 import re
-import sqlite3
 import time
 import unicodedata
 from pathlib import Path
 
+from db_repo import save_experiment
 from lab_logging import get_logger
 from settings import ROOT_DIR, settings
 from triage_metrics import CATEGORIES, URGENCIES, TriageResult, compute_classification_metrics
@@ -225,34 +225,23 @@ def evaluate_golden_set(golden_path: Path) -> dict:
 
 def save_experiment_to_db(db_path: Path, report: dict) -> None:
     """Registra o resultado do baseline deterministico na tabela experiments do SQLite."""
-    metrics_payload = {
-        "valid_json_pct": report["valid_json_pct"],
-        "cat_macro_f1": report["category_metrics"]["macro_f1"],
-        "cat_accuracy": report["category_metrics"]["accuracy"],
-        "urg_macro_f1": report["urgency_metrics"]["macro_f1"],
-        "ambiguous_cat_acc": report["ambiguous_cat_accuracy"],
-        "latency_total_ms": report["elapsed_ms"],
-    }
-    with sqlite3.connect(db_path) as conn:
-        row = conn.execute("SELECT id FROM problems WHERE code = 'PROB-01'").fetchone()
-        problem_id = row[0] if row else None
-        conn.execute(
-            """
-            INSERT INTO experiments
-                (problem_id, hypothesis, baseline, approach, metrics_json, decision, evidence_level)
-            VALUES (?, ?, ?, ?, ?, ?, ?)
-            """,
-            (
-                problem_id,
-                "Baseline deterministico por palavras-chave classifica casos obvios em < 5 ms, mas perde desempenho em frases ambiguas.",
-                "Regra lexica deterministica em Python (rule_classifier.py)",
-                "Baseline Sem IA (palavras-chave + regex)",
-                json.dumps(metrics_payload, ensure_ascii=False),
-                "manter_como_baseline",
-                "resultado_experimental_preliminar_n30",
-            ),
-        )
-        conn.commit()
+    save_experiment(
+        problem_code="PROB-01",
+        hypothesis="Baseline deterministico por palavras-chave classifica casos obvios em < 5 ms, mas perde desempenho em frases ambiguas.",
+        baseline="Regra lexica deterministica em Python (rule_classifier.py)",
+        approach="Baseline Sem IA (palavras-chave + regex)",
+        metrics={
+            "valid_json_pct": report["valid_json_pct"],
+            "cat_macro_f1": report["category_metrics"]["macro_f1"],
+            "cat_accuracy": report["category_metrics"]["accuracy"],
+            "urg_macro_f1": report["urgency_metrics"]["macro_f1"],
+            "ambiguous_cat_acc": report["ambiguous_cat_accuracy"],
+            "latency_total_ms": report["elapsed_ms"],
+        },
+        decision="manter_como_baseline",
+        evidence_level="resultado_experimental_preliminar_n30",
+        db_path=db_path,
+    )
 
 
 def main() -> None:

@@ -12,5 +12,5 @@ seaborn>=0.13.0
 ipykernel>=6.29.0
 
 # Qualidade, Lint e Testes (CI/CD)
-ruff>=0.8.0
+ruff>=0.17.6
 pytest>=8.3.0

@@ -3,7 +3,6 @@
 import argparse
 import json
 import math
-import sqlite3
 import subprocess
 import time
 from pathlib import Path
@@ -11,6 +10,7 @@ from pathlib import Path
 import httpx
 from pydantic import ValidationError
 
+from db_repo import save_experiment
 from lab_logging import get_logger
 from settings import ROOT_DIR, settings
 from triage_metrics import CATEGORIES, URGENCIES, TriageResult, compute_classification_metrics
@@ -222,36 +222,24 @@ def evaluate_mode(
 
 def save_eval_to_db(db_path: Path, res: dict) -> None:
     """Grava o resumo do experimento na tabela experiments do SQLite."""
-    metrics_payload = {
-        "valid_json_pct": res["valid_json_pct"],
-        "cat_macro_f1": res["category_metrics"]["macro_f1"],
-        "cat_accuracy": res["category_metrics"]["accuracy"],
-        "urg_macro_f1": res["urgency_metrics"]["macro_f1"],
-        "ambiguous_cat_acc": res["ambiguous_cat_accuracy"],
-        "total_time_s": res["total_time_s"],
-        "p95_s": res["latency_p95_s"],
-    }
-    decision = "inviavel_latencia" if res["aborted"] else "avaliado_vs_baseline"
-    with sqlite3.connect(db_path) as conn:
-        row = conn.execute("SELECT id FROM problems WHERE code = 'PROB-01'").fetchone()
-        problem_id = row[0] if row else None
-        conn.execute(
-            """
-            INSERT INTO experiments
-                (problem_id, hypothesis, baseline, approach, metrics_json, decision, evidence_level)
-            VALUES (?, ?, ?, ?, ?, ?, ?)
-            """,
-            (
-                problem_id,
-                "Constrained Decoding (JSON Schema) eleva % JSON valido para 100% e Few-shot aumenta Macro-F1 nos casos ambiguos frente ao baseline de regras.",
-                "rule_classifier.py (Macro-F1=0.8708, 5.7ms)",
-                f"{res['model']} ({res['mode']}, T=0.0, ctx=4096)",
-                json.dumps(metrics_payload, ensure_ascii=False),
-                decision,
-                "resultado_experimental_comparado_com_baseline",
-            ),
-        )
-        conn.commit()
+    save_experiment(
+        problem_code="PROB-01",
+        hypothesis="Constrained Decoding (JSON Schema) eleva % JSON valido para 100% e Few-shot aumenta Macro-F1 nos casos ambiguos frente ao baseline de regras.",
+        baseline="rule_classifier.py (Macro-F1=0.8708, 5.7ms)",
+        approach=f"{res['model']} ({res['mode']}, T=0.0, ctx=4096)",
+        metrics={
+            "valid_json_pct": res["valid_json_pct"],
+            "cat_macro_f1": res["category_metrics"]["macro_f1"],
+            "cat_accuracy": res["category_metrics"]["accuracy"],
+            "urg_macro_f1": res["urgency_metrics"]["macro_f1"],
+            "ambiguous_cat_acc": res["ambiguous_cat_accuracy"],
+            "total_time_s": res["total_time_s"],
+            "p95_s": res["latency_p95_s"],
+        },
+        decision="inviavel_latencia" if res["aborted"] else "avaliado_vs_baseline",
+        evidence_level="resultado_experimental_comparado_com_baseline",
+        db_path=db_path,
+    )
 
 
 def main() -> None:

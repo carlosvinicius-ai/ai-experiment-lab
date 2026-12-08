@@ -4,7 +4,6 @@ import argparse
 import html
 import json
 import re
-import sqlite3
 import subprocess
 import time
 from pathlib import Path
@@ -13,6 +12,7 @@ from typing import Literal
 import httpx
 from pydantic import BaseModel, Field, ValidationError
 
+from db_repo import save_experiment
 from lab_logging import get_logger
 from llm_json_evaluator import percentile
 from settings import ROOT_DIR, settings
@@ -182,34 +182,23 @@ def run_extraction_pipeline(
 
 def save_api_experiment_to_db(db_path: Path, http_meta: dict, report: dict) -> None:
     """Registra o teste de ingestao de API publica + extracao estruturada em PROB-03."""
-    metrics_payload = {
-        "http_status": http_meta["status_code"],
-        "http_latency_ms": http_meta["http_latency_ms"],
-        "jobs_processed": report["jobs_processed"],
-        "valid_json_pct": report["valid_json_pct"],
-        "total_time_s": report["total_extract_time_s"],
-        "p95_s": report["latency_p95_s"],
-    }
-    with sqlite3.connect(db_path) as conn:
-        row = conn.execute("SELECT id FROM problems WHERE code = 'PROB-03'").fetchone()
-        problem_id = row[0] if row else None
-        conn.execute(
-            """
-            INSERT INTO experiments
-                (problem_id, hypothesis, baseline, approach, metrics_json, decision, evidence_level)
-            VALUES (?, ?, ?, ?, ?, ?, ?)
-            """,
-            (
-                problem_id,
-                "API publica No Auth (Arbeitnow) + Constrained Decoding no qwen2.5:3b extrai metadados de vagas reais com 100% de aderencia ao contrato Pydantic.",
-                "Leitura manual de vagas em portais",
-                f"Arbeitnow API + {report['model']} (JobPostingExtract Pydantic)",
-                json.dumps(metrics_payload, ensure_ascii=False),
-                "validado_para_prob_03",
-                "teste_integracao_api_publica_n10",
-            ),
-        )
-        conn.commit()
+    save_experiment(
+        problem_code="PROB-03",
+        hypothesis="API publica No Auth (Arbeitnow) + Constrained Decoding no qwen2.5:3b extrai metadados de vagas reais com 100% de aderencia ao contrato Pydantic.",
+        baseline="Leitura manual de vagas em portais",
+        approach=f"Arbeitnow API + {report['model']} (JobPostingExtract Pydantic)",
+        metrics={
+            "http_status": http_meta["status_code"],
+            "http_latency_ms": http_meta["http_latency_ms"],
+            "jobs_processed": report["jobs_processed"],
+            "valid_json_pct": report["valid_json_pct"],
+            "total_time_s": report["total_extract_time_s"],
+            "p95_s": report["latency_p95_s"],
+        },
+        decision="validado_para_prob_03",
+        evidence_level="teste_integracao_api_publica_n10",
+        db_path=db_path,
+    )
 
 
 def main() -> None:

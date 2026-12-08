@@ -2,7 +2,6 @@
 
 import argparse
 import json
-import sqlite3
 import time
 from pathlib import Path
 
@@ -11,6 +10,7 @@ from sklearn.linear_model import LogisticRegression
 from sklearn.model_selection import StratifiedKFold, cross_val_predict
 from sklearn.pipeline import Pipeline
 
+from db_repo import save_experiment
 from lab_logging import get_logger
 from rule_classifier import normalize_text
 from settings import ROOT_DIR, settings
@@ -94,35 +94,24 @@ def evaluate_ml_cv(golden_path: Path, n_splits: int = 5) -> dict:
 
 def save_ml_to_db(db_path: Path, report: dict) -> None:
     """Registra o resultado de ML classico na tabela experiments do SQLite."""
-    metrics_payload = {
-        "valid_json_pct": report["valid_json_pct"],
-        "cat_macro_f1": report["category_metrics"]["macro_f1"],
-        "cat_accuracy": report["category_metrics"]["accuracy"],
-        "urg_macro_f1": report["urgency_metrics"]["macro_f1"],
-        "ambiguous_cat_acc": report["ambiguous_cat_accuracy"],
-        "cv_elapsed_ms": report["cv_elapsed_ms"],
-        "infer_elapsed_ms": report["infer_elapsed_ms"],
-    }
-    with sqlite3.connect(db_path) as conn:
-        row = conn.execute("SELECT id FROM problems WHERE code = 'PROB-01'").fetchone()
-        problem_id = row[0] if row else None
-        conn.execute(
-            """
-            INSERT INTO experiments
-                (problem_id, hypothesis, baseline, approach, metrics_json, decision, evidence_level)
-            VALUES (?, ?, ?, ?, ?, ?, ?)
-            """,
-            (
-                problem_id,
-                "ML classico (TF-IDF + LogisticRegression em 5-fold CV) e ultrarrapido, mas sofre em regime de poucos dados (n=30) frente a SLMs pre-treinados.",
-                "rule_classifier.py (Macro-F1=0.8708, 5.7ms)",
-                "ML Classico (TF-IDF + LogisticRegression, 5-fold CV)",
-                json.dumps(metrics_payload, ensure_ascii=False),
-                "reavaliar_no_ciclo_03_com_mais_dados",
-                "resultado_experimental_comparado_com_baseline",
-            ),
-        )
-        conn.commit()
+    save_experiment(
+        problem_code="PROB-01",
+        hypothesis="ML classico (TF-IDF + LogisticRegression em 5-fold CV) e ultrarrapido, mas sofre em regime de poucos dados (n=30) frente a SLMs pre-treinados.",
+        baseline="rule_classifier.py (Macro-F1=0.8708, 5.7ms)",
+        approach="ML Classico (TF-IDF + LogisticRegression, 5-fold CV)",
+        metrics={
+            "valid_json_pct": report["valid_json_pct"],
+            "cat_macro_f1": report["category_metrics"]["macro_f1"],
+            "cat_accuracy": report["category_metrics"]["accuracy"],
+            "urg_macro_f1": report["urgency_metrics"]["macro_f1"],
+            "ambiguous_cat_acc": report["ambiguous_cat_accuracy"],
+            "cv_elapsed_ms": report["cv_elapsed_ms"],
+            "infer_elapsed_ms": report["infer_elapsed_ms"],
+        },
+        decision="reavaliar_no_ciclo_03_com_mais_dados",
+        evidence_level="resultado_experimental_comparado_com_baseline",
+        db_path=db_path,
+    )
 
 
 def main() -> None:

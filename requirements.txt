@@ -8,7 +8,7 @@ pydantic-settings>=2.2.0
 pandas>=2.2.0
 scikit-learn>=1.5.0
 matplotlib>=3.8.0
-seaborn>=0.13.0
+seaborn>=0.13.2
 ipykernel>=6.29.0
 
 # Qualidade, Lint e Testes (CI/CD)
